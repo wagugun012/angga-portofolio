@@ -105,7 +105,7 @@ export const listSertifikat = [
 ]
 
 // CV
-import curiculum1 from '/assets/sertifikat/CV_Angga_Cipta_Triyana.pdf'
+import curiculum1 from '/assets/sertifikat/cv_angga_cipta_triyana_it.pdf'
 export const listCv = [
   { id: 1, gambar: curiculum1, nama: 'Curriculum Vitae', dad: '100', tipe: 'pdf' },
 ]
