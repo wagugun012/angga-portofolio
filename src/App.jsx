@@ -11,26 +11,14 @@ function App() {
   const openModal = (project) => {
     setSelectedProject(project);
     setIsModalOpen(true);
-    document.body.style.overflow = 'hidden';
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
     setSelectedProject(null);
-    document.body.style.overflow = 'auto';
   };
 
   useEffect(() => {
-    const initAOS = async () => {
-      const AOS = (await import('aos')).default;
-      AOS.init({
-        duration: 1000,
-        once: true,
-        offset: 100
-      });
-    };
-    initAOS();
-
     // Mouse move effect untuk gradient
     const handleMouseMove = (e) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
@@ -38,6 +26,26 @@ function App() {
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
+
+  useEffect(() => {
+    if (!isModalOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsModalOpen(false);
+        setSelectedProject(null);
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isModalOpen]);
 
   return (
     <div className="bg-zinc-900 text-zinc-100 min-h-screen font-sans relative overflow-x-hidden">
@@ -72,7 +80,7 @@ function App() {
       {/* ============================================= */}
       {/* HERO SECTION */}
       {/* ============================================= */}
-      <section className="relative z-10 hero grid grid-cols-1 md:grid-cols-2 items-center min-h-screen gap-10 xl:gap-0 px-6 md:px-12 lg:px-24 mt-20">
+      <section id="beranda" className="relative z-10 hero grid grid-cols-1 md:grid-cols-2 items-center min-h-screen gap-10 xl:gap-0 px-6 md:px-12 lg:px-24 mt-20">
         <div data-aos="fade-up" data-aos-duration="1000">
           <div className="flex items-center gap-3 mb-8 bg-zinc-800/60 w-fit p-4 rounded-2xl shadow-lg backdrop-blur-sm border border-white/10">
             <img
@@ -125,7 +133,7 @@ function App() {
             <a href="https://instagram.com/anggacipta6" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-teal-400 transition-all hover:scale-110 duration-300">
               <i className="ri-instagram-line ri-2x"></i>
             </a>
-            <a href="#" className="text-zinc-400 hover:text-teal-400 transition-all hover:scale-110 duration-300">
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-zinc-400 hover:text-teal-400 transition-all hover:scale-110 duration-300">
               <i className="ri-linkedin-box-fill ri-2x"></i>
             </a>
           </div>
@@ -278,9 +286,9 @@ function App() {
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-teal-400">Kecamatan Mandalajati</h3>
-                    <p className="text-zinc-300 mt-1">Magang | Bagian IT dan Kearsipan</p>
+                    <p className="text-zinc-300 mt-1">Magang | IT dan Kearsipan</p>
                   </div>
-                  <span className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 px-3 py-1 rounded-full text-sm font-medium self-start sm:self-auto">1 Feb 2021 - 31 Mar 2021</span>
+                  <span className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 px-3 py-1 rounded-full text-sm font-medium self-start sm:self-auto">Februari 2021 - Maret 2021</span>
                 </div>
                 <ul className="mt-4 space-y-2 text-zinc-300 pl-5 text-sm">
                   <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Mencatat Berkas Penduduk</li>
@@ -294,9 +302,9 @@ function App() {
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-teal-400">Dinas Perhubungan Kota Bandung</h3>
-                    <p className="text-zinc-300 mt-1">Magang | Bagian IT dan Sarana Prasarana</p>
+                    <p className="text-zinc-300 mt-1">Magang | IT dan Sarana Prasarana</p>
                   </div>
-                  <span className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 px-3 py-1 rounded-full text-sm font-medium self-start sm:self-auto">1 Sep 2021 - 31 Okt 2021</span>
+                  <span className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 px-3 py-1 rounded-full text-sm font-medium self-start sm:self-auto">September 2021 - Oktober 2021</span>
                 </div>
                 <ul className="mt-4 space-y-2 text-zinc-300 pl-5 text-sm">
                   <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Memperbaiki Jaringan internet</li>
@@ -310,9 +318,9 @@ function App() {
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-teal-400">CV. Firman Jaya</h3>
-                    <p className="text-zinc-300 mt-1">Bekerja | Bagian Staf Administrasi Gudang</p>
+                    <p className="text-zinc-300 mt-1">Staf Administrasi Gudang</p>
                   </div>
-                  <span className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 px-3 py-1 rounded-full text-sm font-medium self-start sm:self-auto">6 Feb 2023 - 24 Jun 2023</span>
+                  <span className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 px-3 py-1 rounded-full text-sm font-medium self-start sm:self-auto">Februari 2023 - November 2023</span>
                 </div>
                 <ul className="mt-4 space-y-2 text-zinc-300 pl-5 text-sm">
                   <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Melakukan Pendataan Kendaraan yang kosong tidak ada muatan barang yang nantinya akan di isi oleh barang yang akan di kirim</li>
@@ -320,16 +328,32 @@ function App() {
                   <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Melakukan pengecekan barang apa saja yang akan dikirim</li>
                   <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Melakukan pengecekan dokumen</li>
                   <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Membuat surat jalan</li>
-                <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Membuat dan mengarsipkan dokumen</li>
+                 <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Membuat dan mengarsipkan dokumen</li>
+                </ul>
+              </div>
+              <div className="bg-zinc-800/70 p-6 rounded-xl border border-zinc-700/50 hover:border-teal-500/30 transition-all duration-300 hover:transform hover:-translate-y-1">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-bold text-teal-400">PT. Dealpro Indonesia</h3>
+                    <p className="text-zinc-300 mt-1">IT Support</p>
+                  </div>
+                  <span className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 px-3 py-1 rounded-full text-sm font-medium self-start sm:self-auto">September 2024 - November 2024</span>
+                </div>
+                <ul className="mt-4 space-y-2 text-zinc-300 pl-5 text-sm">
+                  <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Memberikan dukungan teknis terkait perangkat komputer, printer, dan perangkat pendukung lainnya</li>
+                  <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Melakukan instalasi, konfigurasi, serta pemeriksaan perangkat komputer dan printer</li>
+                  <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Membantu proses pencetakan dokumen sesuai kebutuhan perusahaan</li>
+                  <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Memeriksa file dan memastikan kesesuaian dokumen sebelum proses pencetakan</li>
+                  <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Mendukung kegiatan operasional perusahaan yang berkaitan dengan IT dan percetakan</li>
                 </ul>
               </div>
               <div className="bg-zinc-800/70 p-6 rounded-xl border border-zinc-700/50 hover:border-teal-500/30 transition-all duration-300 hover:transform hover:-translate-y-1">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-teal-400">Nexa Advertising Digital Agency</h3>
-                    <p className="text-zinc-300 mt-1">Bekerja | Bagian Web Developer dan Mobile Developer</p>
+                    <p className="text-zinc-300 mt-1">Web Developer dan Mobile Developer</p>
                   </div>
-                  <span className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 px-3 py-1 rounded-full text-sm font-medium self-start sm:self-auto">11 Mar 2025 - 21 Agt 2025</span>
+                  <span className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 px-3 py-1 rounded-full text-sm font-medium self-start sm:self-auto">Maret 2025 - Agustus 2025</span>
                 </div>
                 <ul className="mt-4 space-y-2 text-zinc-300 pl-5 text-sm">
                   <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Mengembangkan dan membuat website sesuai kebutuhan Perusahaan</li>
@@ -344,15 +368,15 @@ function App() {
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-teal-400">DWI PUTRA JAYA</h3>
-                    <p className="text-zinc-300 mt-1">Bekerja | Bagian Produksi dan Penjualan</p>
+                    <p className="text-zinc-300 mt-1">Bekerja | Oprator  Produksi dan Penjualan</p>
                   </div>
-                  <span className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 px-3 py-1 rounded-full text-sm font-medium self-start sm:self-auto">15 Sep 2025 - 31 Jul 2026</span>
+                  <span className="bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 px-3 py-1 rounded-full text-sm font-medium self-start sm:self-auto">September 2025 - Juli 2026</span>
                 </div>
                 <ul className="mt-4 space-y-2 text-zinc-300 pl-5 text-sm">
-                  <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Melayani dan mencatat transaksi penjualan kepada pelanggan</li>
-                  <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Melakukan pengecekan pesanan dan memastikan kesesuaian barang dengan permintaan pelanggan</li>
-                  <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Melakukan pencatatan dan pengecekan pembayaran pelanggan</li>
-                <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Membantu memotong kertas dengan meggunakan mesin potong kertas</li>
+                  <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Mengoperasikan mesin pemotong kertas untuk memotong bahan sesuai ukuran dan kebutuhan</li>
+                  <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Memeriksa hasil pemotongan serta memastikan kesesuaian ukuran bahan</li>
+                  <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Memeriksa pesanan dan memastikan kesesuaian barang sebelum diserahkan kepada pelanggan</li>
+                <li className="relative before:content-[''] before:absolute before:-left-5 before:top-2 before:w-2 before:h-2 before:rounded-full before:bg-teal-400">Melakukan pencatatan transaksi penjualan serta pengecekan pembayaran dan penerimaan dana</li>
                 </ul>
               </div>
             </div>
@@ -693,7 +717,7 @@ function App() {
           </div>
           
           <form
-            action="https://formsubmit.co/ryantonusro@gmail.com"
+            action="https://formsubmit.co/anggacipta32@gmail.com"
             method="POST"
             className="bg-zinc-800/40 p-8 md:p-10 rounded-2xl border border-white/10 hover:border-teal-500/30 transition-all shadow-xl backdrop-blur-md" 
             data-aos="fade-up"
@@ -762,49 +786,13 @@ function App() {
             <a href="https://instagram.com/angga.ct" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-teal-400 transition-all hover:scale-110 duration-300">
               <i className="ri-instagram-line ri-2x"></i>
             </a>
-            <a href="#" className="text-zinc-400 hover:text-teal-400 transition-all hover:scale-110 duration-300">
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-zinc-400 hover:text-teal-400 transition-all hover:scale-110 duration-300">
               <i className="ri-linkedin-box-fill ri-2x"></i>
             </a>
           </div>
           <p>&copy; {new Date().getFullYear()} Angga Cipta Triyana. All Rights Reserved.</p>
         </div>
       </footer>
-
-      {/* CSS Animations */}
-      <style jsx>{`
-        @keyframes gradient {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        .animate-gradient {
-          background-size: 200% 200%;
-          animation: gradient 3s ease infinite;
-        }
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        @keyframes scaleIn {
-          from { transform: scale(0.9); opacity: 0; }
-          to { transform: scale(1); opacity: 1; }
-        }
-        .animate-fadeIn {
-          animation: fadeIn 0.3s ease-out;
-        }
-        .animate-scaleIn {
-          animation: scaleIn 0.3s ease-out;
-        }
-        .animation-delay-2000 {
-          animation-delay: 2s;
-        }
-        .animation-delay-1000 {
-          animation-delay: 1s;
-        }
-        .animation-delay-3000 {
-          animation-delay: 3s;
-        }
-      `}</style>
 
     </div>
   )

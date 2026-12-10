@@ -10,9 +10,9 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { href: '#', icon: <RiGithubFill size={24} /> },
-    { href: '#', icon: <RiLinkedinBoxFill size={24} /> },
-    { href: '#', icon: <RiInstagramLine size={24} /> },
+    { href: 'https://github.com/anggacipta', label: 'GitHub', icon: <RiGithubFill size={24} /> },
+    { href: 'https://www.linkedin.com/', label: 'LinkedIn', icon: <RiLinkedinBoxFill size={24} /> },
+    { href: 'https://instagram.com/angga.ct', label: 'Instagram', icon: <RiInstagramLine size={24} /> },
   ];
 
   return (
@@ -51,6 +51,7 @@ const Footer = () => {
               <a 
                 key={index}
                 href={social.href} 
+                aria-label={social.label}
                 className="text-zinc-400 hover:text-teal-400 transition-colors duration-300"
                 target="_blank"
                 rel="noopener noreferrer"

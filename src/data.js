@@ -101,7 +101,7 @@ export const listSertifikat = [
   { id: 6, gambar: Sertifikat6, thumbnail: ser6, nama: 'Sertifikat Junior Office', tanggal: '2025-01-22', dad: '700', tipe: 'pdf' },
   { id: 7, gambar: Sertifikat7, thumbnail: ser7, nama: 'Sertifikat Junior Web Developer', tanggal: '2025-03-07', dad: '800', tipe: 'pdf' },
   { id: 8, gambar: Sertifikat8, thumbnail: ser8, nama: 'Sertifikat Junior Mobile Developer', tanggal: '2025-06-25', dad: '900', tipe: 'pdf' },
-  { id: 9, gambar: Sertifikat9, thumbnail: ser9, nama: 'seminar Quarter Life Crisis', tanggal: '2025-07-10', dad: '1000', tipe: 'pdf' },
+  { id: 9, gambar: Sertifikat9, thumbnail: ser9, nama: 'Sertifikat Seminar Quarter', tanggal: '2025-07-10', dad: '1000', tipe: 'pdf' },
 ]
 
 // CV
